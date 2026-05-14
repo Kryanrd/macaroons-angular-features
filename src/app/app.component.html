@@ -1,0 +1,175 @@
+<header class="header">
+  <div class="container header__container">
+    <div class="burger" id="burger">
+      <svg id="Layer_1" enable-background="new 0 0 512 512" height="512" viewBox="0 0 512 512" width="512"
+        xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="m464.883 64.267h-417.766c-25.98 0-47.117 21.136-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.013-21.137-47.149-47.117-47.149z" />
+        <path
+          d="m464.883 208.867h-417.766c-25.98 0-47.117 21.136-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.013-21.137-47.149-47.117-47.149z" />
+        <path
+          d="m464.883 353.467h-417.766c-25.98 0-47.117 21.137-47.117 47.149 0 25.98 21.137 47.117 47.117 47.117h417.766c25.98 0 47.117-21.137 47.117-47.117 0-26.012-21.137-47.149-47.117-47.149z" />
+      </svg>
+    </div>
+    <a href="#" class="logo">
+      <img src="assets/images/macaroons.png" alt="Logo">
+    </a>
+    <nav class="menu" id="menu">
+      <div class="close">
+        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+          x="0px" y="0px" viewBox="0 0 492 492" style="enable-background:new 0 0 492 492;" xml:space="preserve">
+          <g>
+            <g>
+              <path d="M300.188,246L484.14,62.04c5.06-5.064,7.852-11.82,7.86-19.024c0-7.208-2.792-13.972-7.86-19.028L468.02,7.872
+			c-5.068-5.076-11.824-7.856-19.036-7.856c-7.2,0-13.956,2.78-19.024,7.856L246.008,191.82L62.048,7.872
+			c-5.06-5.076-11.82-7.856-19.028-7.856c-7.2,0-13.96,2.78-19.02,7.856L7.872,23.988c-10.496,10.496-10.496,27.568,0,38.052
+			L191.828,246L7.872,429.952c-5.064,5.072-7.852,11.828-7.852,19.032c0,7.204,2.788,13.96,7.852,19.028l16.124,16.116
+			c5.06,5.072,11.824,7.856,19.02,7.856c7.208,0,13.968-2.784,19.028-7.856l183.96-183.952l183.952,183.952
+			c5.068,5.072,11.824,7.856,19.024,7.856h0.008c7.204,0,13.96-2.784,19.028-7.856l16.12-16.116
+			c5.06-5.064,7.852-11.824,7.852-19.028c0-7.204-2.792-13.96-7.852-19.028L300.188,246z" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <ul class="menu__list">
+        <li class="menu__item" (click)="scrollTo(productsElement)">
+          <a class="menu__link">
+            Пироженки
+          </a>
+        </li>
+        <li class="menu__item" (click)="scrollTo(aboutElement)">
+          <a class="menu__link">
+            О нас
+          </a>
+        </li>
+        <li class="menu__item" (click)="scrollTo(orderElement)">
+          <a class="menu__link">
+            Оформить заказ
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="phone header__phone">
+      {{phoneNumber | formatPhoneNumber}}
+    </div>
+  </div>
+</header>
+<section class="main">
+  <div class="container main__container">
+    <div class="main__info">
+      <h1 class="main__title">Мягкие французские
+        пироженки Macaroons
+      </h1>
+      <p class="main__description">
+        Побалуйте себя и своих близких самыми вкусными и ароматными домашними пироженками Macaroon!
+      </p>
+      <button class="btn main__btn" (click)="scrollTo(productsElement)" effects
+        defaultBgColor="linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)"
+        hoverBgColor="linear-gradient(90deg, #7a0c28 0%, #d44a62 100%)">Выбрать макарун</button>
+    </div>
+    <div class="main__image">
+      <img src="assets/images/macaroons_img.png" alt="Macaroons" class="main__image-img">
+    </div>
+  </div>
+</section>
+<section class="advantages" #aboutElement>
+  <div class="container advantages__container">
+    <div class="advantages__info">
+      <div class="advantages__info-text">
+        <h2 class="advantages__title">Мы печём для вас
+          вкуснейшие макаруны
+          уже более 10 лет
+        </h2>
+        <p class="advantages__description">Все пироженки мы готовим только из натуральных и качественных
+          продуктов, без консервантов, ароматизаторов, красителей. Используем в приготовлении сливочное
+          масло
+          82,5%, без дрожжей, маргарина, разрыхлителей и улучшителей муки.
+        </p>
+      </div>
+      <div class="advantages__image">
+        <img src="assets/images/macaroon_photo.png" alt="Macaroon-image" class="advantages__image-img">
+      </div>
+    </div>
+    <div class="advantages__items">
+      <advantage *ngFor="let advantage of advantages; let i = index" [advantage]="advantage" [index]="i"></advantage>
+    </div>
+  </div>
+</section>
+<section class="products" id="products" #productsElement>
+  <div class="container products__container">
+    <h2 class="products__heading">Выберите свой макарун</h2>
+    <div class="products__items">
+      <product *ngFor="let product of products; let i = index" [product]="product" [index]="i" (addToCartEvent)="onProductAdded($event)"></product>
+    </div>
+  </div>
+</section>
+<section class="order" #orderElement>
+  <div class="container order__container">
+    <div class="order__image">
+      <img src="assets/images/macaron_order.png" alt="Macaroon-order" class="order__image-img">
+      <div class="strawberry">
+        <img src="assets/images/strawberry.png" alt="Strawberry" class="strawberry__image">
+      </div>
+    </div>
+    <div class="order__info">
+      <div class="order__text">
+        <h2 class="order__title">Закажите макарун!</h2>
+        <p class="order__description">Выберите понравившийся макарун, заполните форму и ожидайте звонка
+          нашего пекаря!
+        </p>
+      </div>
+      <div class="order__form">
+        <div class="order__form-title">Ваш выбор</div>
+        <input type="text" class="order__input" placeholder="Напишите, что хотите заказать..."
+          [(ngModel)]="formValues.productTitle">
+        <div class="order__form-title">Заполните данные для заказа</div>
+        <input type="text" class="order__input" placeholder="Ваше имя" [(ngModel)]="formValues.name">
+        <input type="text" class="order__input" placeholder="{{phoneNumber | formatPhoneNumber}}" [(ngModel)]="formValues.phone">
+        <button class="btn order__btn" (click)="createOrder()" effects
+          defaultBgColor="linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%)"
+          hoverBgColor="linear-gradient(90deg, #7a0c28 0%, #d44a62 100%)">Оформить заказ</button>
+        <div class="strawberry-animation">
+          <img src="assets/images/strawberry2.png" alt="Strawberry">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__container">
+    <div class="footer__info">
+      <a href="#" class="logo footer__logo">
+        <img src="assets/images/macaroons.png" alt="Logo">
+      </a>
+      <div class="footer__rights">Все права защищены, 2020</div>
+    </div>
+    <a class="footer__link" [href]="instagramUrl">
+      <svg width="35px" height="35px" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+          fill="#ffffff" />
+        <path
+          d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z"
+          fill="#ffffff" />
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z"
+          fill="#ffffff" />
+      </svg>
+      <div class="footer__text">Мы в Instagram</div>
+    </a>
+    <div class="phone footer__phone">
+      {{phoneNumber | formatPhoneNumber}}
+    </div>
+  </div>
+</footer>
+<div class="cart-container" [style.display]="showPresent ? 'flex' : 'none'">
+  <div class="cart">
+    <img src="assets/images/cart.png" alt="Cart">
+  </div>
+  <div class="products-count" *ngIf="cartService.productsCount > 0">
+    {{cartService.productsCount}}
+  </div>
+  <div class="speech-bubble" *ngIf="cartService.totalAmount > 0">
+    {{cartService.totalAmount | currency:'RUB':'руб' }}
+  </div>
+</div>
