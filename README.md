@@ -1,27 +1,78 @@
-# MacaroonsAngular
+# Macaroons Store — Angular Features
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+## О проекте
 
-## Development server
+Macaroons Store - одностраничное веб-приложение для кондитерской, специализирующейся на изготовлении макарунов. Сайт позволяет ознакомиться с ассортиментом продукции, изучить преимущества кондитерской и оставить заявку на заказ.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Проект создан для практики работы с Angular и демонстрирует использование компонентов, сервисов, пользовательских директив и Pipe для организации логики приложения и взаимодействия с пользовательским интерфейсом.
 
-## Code scaffolding
+## Функциональность
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Каталог продукции:** отображение карточек товаров с названием, изображением и стоимостью.
+- **Корзина:** добавление товаров с автоматическим подсчётом количества и общей стоимости заказа.
+- **Блок преимуществ:** динамическое отображение информации о продукции и особенностях её приготовления.
+- **Форма заказа:** ввод выбранного товара, имени и номера телефона с проверкой заполнения обязательных полей.
+- **Плавная навигация:** переход между основными разделами страницы без перезагрузки.
+- **Интерактивные кнопки:** изменение фонового градиента при наведении курсора с помощью собственной директивы.
+- **Форматирование данных:** сокращение длинных текстовых описаний и форматирование телефонных номеров с помощью пользовательских Pipe.
+- **Анимации интерфейса:** CSS-анимации декоративных элементов и визуальные эффекты при взаимодействии с сайтом.
 
-## Build
+## Особенности реализации на Angular
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Разделение интерфейса на переиспользуемые компоненты.
+- Использование сервисов для получения данных о товарах и преимуществах, а также управления состоянием корзины.
+- Передача данных между компонентами с помощью `@Input()` и обработка событий через `@Output()`.
+- Двустороннее связывание данных с использованием `ngModel`.
+- Создание пользовательской директивы с применением `@HostBinding()` и `@HostListener()`.
+- Разработка пользовательских Pipe для преобразования и форматирования данных.
 
-## Running unit tests
+## Технологии
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- **Angular 14** - основной framework для разработки приложения.
+- **TypeScript** - реализация клиентской логики и типизация данных.
+- **HTML5** - структура страницы и компонентов.
+- **SCSS** - стилизация интерфейса и CSS-анимации.
+- **Angular Forms** - работа с пользовательскими формами и двусторонним связыванием данных.
+- **Angular CLI** - сборка и запуск приложения.
 
-## Running end-to-end tests
+## Запуск проекта
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Для локального запуска потребуется установленный Node.js и npm.
 
-## Further help
+### 1. Клонирование репозитория
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+git clone https://github.com/Kryanrd/macaroons-angular-features.git
+cd macaroons-angular-features
+```
+
+### 2. Установка зависимостей
+
+Выполните команду в корневой папке проекта:
+
+```bash
+npm install
+```
+
+### 3. Запуск приложения
+
+Запустите локальный сервер разработки:
+
+```bash
+npm start
+```
+
+После запуска приложение будет доступно по адресу:
+
+`http://localhost:4200/`
+
+
+## Сборка проекта
+
+Для создания production-сборки выполните:
+
+```bash
+npm run build
+```
+
+Собранные файлы приложения будут размещены в папке `dist/`.
